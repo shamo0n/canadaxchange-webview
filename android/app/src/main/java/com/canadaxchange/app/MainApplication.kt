@@ -1,4 +1,4 @@
-package com.canadaxchange.app
+package com.liveex.sendmoneyhub
 
 import android.app.Application
 import android.content.res.Configuration

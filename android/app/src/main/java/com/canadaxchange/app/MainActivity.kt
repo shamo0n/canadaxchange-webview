@@ -1,4 +1,4 @@
-package com.canadaxchange.app
+package com.liveex.sendmoneyhub
 import expo.modules.splashscreen.SplashScreenManager
 
 import android.os.Build

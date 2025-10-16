@@ -16,7 +16,6 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
 
 export default function HomeScreen() {
-  // const webViewRef = useRef<WebView | null>(null);
   const webViewRef = useRef(null);
   const [ready, setReady] = useState(false);
   const [layoutReady, setLayoutReady] = useState(false);
@@ -34,7 +33,7 @@ export default function HomeScreen() {
 
   if (!ready) return null; // skip first render
 
-  // ✅ Request storage permission (Android 9 and below)
+  //  Request storage permission (Android 9 and below)
   const requestStoragePermission = async () => {
     try {
       const granted = await PermissionsAndroid.request(
@@ -59,7 +58,7 @@ export default function HomeScreen() {
     }
   };
 
-  // ✅ Intercept links inside WebView
+  //  Intercept links inside WebView
   const handleShouldStartLoad = (event: any) => {
     const { url } = event;
 
@@ -80,7 +79,6 @@ export default function HomeScreen() {
     return true;
   };
 
-  // ✅ Download and save PDF
   const downloadPDF = async (url: string) => {
     try {
       const filename = url.split("/").pop() || "download.pdf";
@@ -102,34 +100,6 @@ export default function HomeScreen() {
     }
   };
 
-  // ✅ Handle messages from WebView (base64 PDFs)
-  // const handleMessage = async (event: any) => {
-  //   try {
-  //     const messageData = JSON.parse(event.nativeEvent.data);
-
-  //     if (messageData.type === "PDF_DATA") {
-  //       const base64Data = messageData.data.replace(
-  //         "data:application/pdf;base64,",
-  //         ""
-  //       );
-  //       const fileUri = FileSystem.documentDirectory + "receipt.pdf";
-
-  //       await FileSystem.writeAsStringAsync(fileUri, base64Data, {
-  //         encoding: FileSystem.EncodingType.Base64,
-  //       });
-
-  //       Alert.alert("PDF saved successfully!", { type: "success" });
-
-  //       if (await Sharing.isAvailableAsync()) {
-  //         await Sharing.shareAsync(fileUri);
-  //       } else {
-  //         Alert.alert("PDF Saved", `File path: ${fileUri}`);
-  //       }
-  //     }
-  //   } catch (error) {
-  //     console.error("Error handling WebView message:", error);
-  //   }
-  // };
   const handleMessage = async (event: any) => {
     try {
       const messageData = JSON.parse(event.nativeEvent.data);
@@ -145,8 +115,6 @@ export default function HomeScreen() {
         await FileSystem.writeAsStringAsync(fileUri, base64Data, {
           encoding: FileSystem.EncodingType.Base64,
         });
-
-        // Alert.alert("PDF saved successfullyuuu!");
 
         // Share if available
         if (await Sharing.isAvailableAsync()) {
@@ -168,8 +136,7 @@ export default function HomeScreen() {
   const webViewContent = (
     <WebView
       ref={webViewRef}
-      // source={{ uri: "https://candaxchange.netlify.app/" }}
-      source={{ uri: "https://liveexshield.ca/CanadaXchange/" }}
+      source={{ uri: "https://amlhlep.com/Sendmoneyhub/" }}
       style={styles.webView}
       automaticallyAdjustContentInsets={false}
       contentMode="mobile"
@@ -224,43 +191,6 @@ export default function HomeScreen() {
     </SafeAreaView>
   );
 }
-// return (
-//   <SafeAreaView style={styles.container}>
-//     <StatusBar
-//       barStyle="dark-content"
-//       hidden={false}
-//       translucent={false}
-//       backgroundColor="#ffffff"
-//     />
-
-//     <WebView
-//       ref={webViewRef}
-//       source={{ uri: "https://amlhlep.com/Sendmoneyhub/" }}
-//       // source={{ uri: "https://sendmoneyhub.netlify.app/" }}
-//       style={styles.webView}
-//       automaticallyAdjustContentInsets={false}
-//       contentMode="mobile"
-//       overScrollMode="never"
-//       javaScriptEnabled
-//       domStorageEnabled
-//       originWhitelist={["*"]}
-//       mixedContentMode="always"
-//       startInLoadingState
-//       allowsInlineMediaPlayback
-//       androidLayerType="hardware"
-//       setSupportMultipleWindows={false}
-//       mediaPlaybackRequiresUserAction={false}
-//       onShouldStartLoadWithRequest={handleShouldStartLoad}
-//       injectedJavaScript={`window.open = (url) => { window.location = url; }; true;`}
-//       onMessage={handleMessage}
-//       onError={(syntheticEvent) => {
-//         const { nativeEvent } = syntheticEvent;
-//         Alert.alert("Error", `Failed to load: ${nativeEvent.description}`);
-//       }}
-//     />
-//   </SafeAreaView>
-// );
-// }
 
 const styles = StyleSheet.create({
   container: {
